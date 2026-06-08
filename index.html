@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrthoSpine | Expert Physiotherapy & Rehabilitation in Gurugram</title>
+  <meta name="description" content="OrthoSpine offers expert physiotherapy, spine rehabilitation, sports injury recovery, and pain management in Gurugram. Book your appointment today.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0d9488;
+      --teal-dark: #0a7c70;
+      --teal-light: #14b8a6;
+      --teal-pale: #f0fdfa;
+      --white: #ffffff;
+      --off-white: #f8fafb;
+      --dark: #111827;
+      --gray-900: #1f2937;
+      --gray-700: #374151;
+      --gray-500: #6b7280;
+      --gray-300: #d1d5db;
+      --gray-100: #f3f4f6;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.4s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(20px);
+      padding: 14px 64px;
+      box-shadow: 0 2px 30px rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 40px; height: 40px;
+      background: var(--teal);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .nav-logo-text {
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo-text span { color: var(--teal); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: var(--gray-700);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-cta {
+      background: var(--teal);
+      color: var(--white) !important;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      transition: all 0.3s !important;
+    }
+    .nav-cta:hover { background: var(--teal-dark) !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--dark);
+      border-radius: 2px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      padding: 120px 64px 80px;
+      position: relative;
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 0;
+      pointer-events: none;
+    }
+    .hero-grid-col {
+      border-right: 1px solid rgba(13,148,136,0.04);
+    }
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 32px; height: 2px;
+      background: var(--teal);
+    }
+    .hero h1 {
+      font-size: 72px;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.0;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+    .hero h1 .teal { color: var(--teal); }
+    .hero-desc {
+      font-size: 18px;
+      color: var(--gray-500);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 520px;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--teal);
+      color: var(--white);
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.2px;
+    }
+    .btn-primary:hover {
+      background: var(--teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(13,148,136,0.3);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--dark);
+      padding: 16px 32px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid var(--gray-300);
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .hero-stats-bar {
+      display: flex;
+      gap: 0;
+      margin-top: 64px;
+      border-top: 1px solid var(--gray-100);
+      padding-top: 40px;
+    }
+    .hero-stat {
+      flex: 1;
+      padding-right: 32px;
+      border-right: 1px solid var(--gray-100);
+      margin-right: 32px;
+    }
+    .hero-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+    .hero-stat .number {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .hero-stat .number.teal { color: var(--teal); }
+    .hero-stat .label {
+      font-size: 13px;
+      color: var(--gray-500);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+    .hero-right {
+      position: relative;
+    }
+    .hero-image-block {
+      background: var(--teal-pale);
+      border-radius: 20px;
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-image-block::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      background: var(--teal);
+      border-radius: 50%;
+      opacity: 0.1;
+    }
+    .hero-icon-large {
+      font-size: 80px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero-image-block h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .hero-image-block p {
+      font-size: 14px;
+      color: var(--gray-500);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .hero-rating {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .rating-stars { display: flex; gap: 2px; }
+    .rating-stars span { color: #f59e0b; font-size: 16px; }
+    .rating-count {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .rating-label {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+    .hero-floating-card {
+      position: absolute;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--dark);
+      white-space: nowrap;
+    }
+    .hfc-1 {
+      bottom: -20px; left: -30px;
+      animation: float 5s ease-in-out infinite;
+    }
+    .hfc-2 {
+      top: 20px; right: -20px;
+      animation: float 5s ease-in-out infinite 1.5s;
+    }
+    .hfc-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--teal-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ── SECTION ── */
+    .section {
+      padding: 100px 64px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-eyebrow::before {
+      content: '';
+      width: 24px; height: 2px;
+      background: var(--teal);
+    }
+    .section-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--dark);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+    .section-title .teal { color: var(--teal); }
+    .section-desc {
+      font-size: 17px;
+      color: var(--gray-500);
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* ── SERVICES ── */
+    .services-section {
+      background: var(--off-white);
+      padding: 100px 0;
+    }
+    .services-section .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 56px;
+      background: var(--gray-300);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .service-item {
+      background: var(--white);
+      padding: 48px 40px;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .service-item:hover {
+      background: var(--teal);
+ }
+    .service-item:hover .service-icon { background: rgba(255,255,255,0.2); }
+    .service-item:hover .service-icon span { filter: brightness(0) invert(1); }
+    .service-item:hover h3 { color: var(--white); }
+    .service-item:hover p { color: rgba(255,255,255,0.7); }
+    .service-item:hover .service-tag { background: rgba(255,255,255,0.15); color: var(--white); }
+    .service-icon {
+      width: 56px; height: 56px;
+      border-radius: 12px;
+      background: var(--teal-pale);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 24px;
+      transition: background 0.4s;
+    }
+    .service-item h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+      transition: color 0.4s;
+    }
+    .service-item p {
+      font-size: 14px;
+      color: var(--gray-500);
+      line-height: 1.65;
+      transition: color 0.4s;
+    }
+    .service-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      background: var(--teal-pale);
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 0.5px;
+      transition: all 0.4s;
+    }
+
+    /* ── PROCESS ── */
+    .process-section {
+      background: var(--white);
+      padding: 100px 0;
+    }
+    .process-section .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-top: 56px;
+      position: relative;
+    }
+    .process-grid::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: 10%; right: 10%;
+      height: 2px;
+      background: var(--gray-100);
+    }
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+    .process-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 8px 24px rgba(13,148,136,0.25);
+    }
+    .process-step h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .process-step p {
+      font-size: 14px;
+      color: var(--gray-500);
+      line-height: 1.6;
+    }
+
+    /* ── STATS BANNER ── */
+    .stats-banner {
+      background: var(--teal);
+      padding: 80px 64px;
+    }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+    }
+    .stat-item { text-align: center; }
+    .stat-item .number {
+      font-size: 56px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+    .stat-item .label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      background: var(--off-white);
+      padding: 100px 0;
+    }
+    .testimonials-section .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 64px;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 40px;
+      border: 1px solid var(--gray-100);
+      transition: all 0.4s;
+    }
+    .testimonial-card:hover {
+      box-shadow: 0 16px 48px rgba(0,0,0,0.06);
+      transform: translateY(-4px);
+    }
+    .testimonial-quote {
+      font-size: 32px;
+      color: var(--teal);
+      margin-bottom: 16px;
+      font-family: Georgia, serif;
+ line-height: 1;
+    }
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--gray-700);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .testimonial-divider {
+      width: 40px; height: 3px;
+      background: var(--teal);
+      border-radius: 2px;
+      margin-bottom: 20px;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-weight: 700; font-size: 15px; color: var(--dark); }
+    .testimonial-role { font-size: 13px; color: var(--gray-500); margin-top: 2px; }
+    .testimonial-stars { margin-bottom: 20px; }
+    .testimonial-stars span { color: #f59e0b; font-size: 15px; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--dark);
+      padding: 100px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top:0; right: 0;
+      width: 500px; height: 100%;
+      background: linear-gradient(135deg, rgba(13,148,136,0.15), transparent);
+    }
+    .cta-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .cta-section h2 {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+    }
+    .cta-section h2 .teal { color: var(--teal); }
+    .cta-section p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+    .btn-white-teal {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--teal);
+      color: var(--white);
+      padding: 18px 40px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    .btn-white-teal:hover {
+      background: var(--teal-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(13,148,136,0.4);
+    }
+    .cta-phone {
+      margin-top: 20px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.5);
+    }
+    .cta-phone a {
+      color: var(--teal-light);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .cta-hours {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 40px;
+    }
+    .cta-hours h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 24px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      font-size: 14px;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: rgba(255,255,255,0.6); font-weight: 500; }
+    .hours-time { color: var(--white); font-weight: 700; }
+    .hours-time.off { color: var(--coral, #ff6b6b); }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: #0a0f1a;
+      padding: 64px 64px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .nav-logo { margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+    }
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+    .footer-col ul li a:hover { color: var(--teal); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+    }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    .footer-social a:hover { background: var(--teal); color: var(--white); }
+
+    /* ── FLOATING WA ── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 999;
+      width: 60px; height: 60px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+      animation: bounce 3s ease-in-out infinite;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 48px; }
+      .hero h1 { font-size: 52px; }
+      .hero-right { display: none; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid::before { display: none; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .cta-inner { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .navbar { padding: 16px 24px; }
+      .navbar.scrolled { padding: 12px 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 100px 24px 60px; }
+      .hero h1 { font-size: 40px; letter-spacing: -1px; }
+      .section { padding: 72px 24px; }
+      .section-title { font-size: 36px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .cta-section { padding: 72px 24px; }
+      .cta-section h2 { font-size: 36px; }
+      .footer { padding: 48px 24px 24px; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">🦴</div>
+    <div class="nav-logo-text">Ortho<span>Spine</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Book Appointment</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-grid-col"></div><div class="hero-grid-col"></div><div class="hero-grid-col"></div>
+    <div class="hero-grid-col"></div><div class="hero-grid-col"></div><div class="hero-grid-col"></div>
+    <div class="hero-grid-col"></div><div class="hero-grid-col"></div><div class="hero-grid-col"></div>
+    <div class="hero-grid-col"></div><div class="hero-grid-col"></div><div class="hero-grid-col"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Physiotherapy & Rehabilitation</div>
+      <h1>Move Better.<br>Live <span class="teal">Pain-Free.</span></h1>
+      <p class="hero-desc">OrthoSpine is Gurugram's leading physiotherapy and spine rehabilitation centre. Our expert team helps you recover from injury, manage chronic pain, and restore optimal movement — without medication or surgery.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book Appointment →</a>
+        <a href="#services" class="btn-outline">View Services</a>
+      </div>
+      <div class="hero-stats-bar">
+        <div class="hero-stat">
+          <div class="number">363</div>
+          <div class="label">Google Reviews</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number teal">10+</div>
+          <div class="label">Expert Physiotherapists</div>
+        </div>
+        <div class="hero-stat">
+          <div class="number">8K+</div>
+          <div class="label">Patients Treated</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-block">
+        <div class="hero-icon-large">🏥</div>
+        <h3>OrthoSpine Clinic</h3>
+        <p>Expert physiotherapy and spine care for all ages. Evidence-based treatment plans tailored to your needs.</p>
+        <div class="hero-rating">
+          <div class="rating-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <div>
+            <div class="rating-count">4.8 / 5</div>
+            <div class="rating-label">363 Google reviews</div>
+          </div>
+        </div>
+        <div class="hero-floating-card hfc-1">
+          <div class="hfc-icon">📍</div>
+          Gurugram, Haryana
+        </div>
+        <div class="hero-floating-card hfc-2">
+          <div class="hfc-icon">🕐</div>
+          Open Mon–Sat
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section">
+    <div class="section-eyebrow">Our Specialties</div>
+    <h2 class="section-title">Comprehensive <span class="teal">Physiotherapy</span> Services</h2>
+    <p class="section-desc">From acute sports injuries to chronic spine conditions, our evidence-based treatments cover the full spectrum of rehabilitation needs.</p>
+    <div class="services-grid">
+      <div class="service-item reveal">
+        <div class="service-icon"><span>🦴</span></div>
+        <h3>Spine Rehabilitation</h3>
+        <p>Targeted therapy for herniated discs, scoliosis, and chronic back pain using manual therapy and core strengthening.</p>
+        <span class="service-tag">CORE SPECIALTY</span>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-icon"><span>🏃</span></div>
+        <h3>Sports Injury Recovery</h3>
+        <p>Accelerated recovery plans for ACL tears, muscle strains, tendonitis, and post-surgical rehabilitation.</p>
+        <span class="service-tag">IN-DEMAND</span>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-icon"><span>🤕</span></div>
+        <h3>Joint Pain Management</h3>
+        <p>Relief for knee, hip, and shoulder pain through manual mobilization, dry needling, and therapeutic exercise.</p>
+        <span class="service-tag">POPULAR</span>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-icon"><span>🧠</span></div>
+        <h3>Neurological Rehab</h3>
+        <p>Specialized programs for stroke recovery, Parkinson's, and nerve injury rehabilitation with measurable outcomes.</p>
+        <span class="service-tag">SPECIALIZED</span>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-icon"><span>👶</span></div>
+        <h3>Pediatric Physiotherapy</h3>
+        <p>Gentle, play-based therapy for developmental delays, cerebral palsy, and musculoskeletal conditions in children.</p>
+        <span class="service-tag">FAMILY CARE</span>
+      </div>
+      <div class="service-item reveal">
+        <div class="service-icon"><span>⚡</span></div>
+        <h3>Post-Surgical Rehab</h3>
+        <p>Structured recovery programs after joint replacement, spine surgery, and fracture fixation for optimal healing.</p>
+        <span class="service-tag">CLINICAL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div class="section">
+    <div class="section-eyebrow">How It Works</div>
+    <h2 class="section-title">Your Recovery <span class="teal">Journey</span></h2>
+    <p class="section-desc">A clear, structured approach to getting you back to doing what you love — pain-free and stronger.</p>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="process-num">01</div>
+        <h3>Book Consultation</h3>
+        <p>Schedule a thorough initial assessment where we understand your history, pain points, and goals.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">02</div>
+        <h3>Comprehensive Assessment</h3>
+        <p>Our physiotherapists perform a detailed movement and postural analysis to identify the root cause.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">03</div>
+        <h3>Personalized Plan</h3>
+        <p>Receive a tailored treatment plan with clear milestones, exercises, and expected recovery timelines.</p>
+      </div>
+      <div class="process-step reveal">
+        <div class="process-num">04</div>
+        <h3>Active Recovery</h3>
+        <p>Hands-on therapy combined with guided exercises. Regular progress reviews to keep you on track.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BANNER -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="number">363</div>
+      <div class="label">Google Reviews</div>
+    </div>
+    <div class="stat-item">
+      <div class="number">8K+</div>
+      <div class="label">Patients Treated</div>
+    </div>
+    <div class="stat-item">
+      <div class="number">10+</div>
+      <div class="label">Expert Physiotherapists</div>
+    </div>
+    <div class="stat-item">
+      <div class="number">95%</div>
+      <div class="label">Patient Satisfaction</div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <div class="section">
+    <div class="section-eyebrow">Patient Stories</div>
+    <h2 class="section-title">Real Results, <span class="teal">Real People</span></h2>
+    <p class="section-desc">Hear from patients who recovered and got back to living their lives pain-free.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="testimonial-text">"After 3 months of chronic lower back pain, OrthoSpine had me pain-free in 6 weeks. The therapists are thorough, professional, and genuinely care about your recovery. Highly recommend!"</p>
+        <div class="testimonial-divider"></div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Rahul Verma</div>
+            <div class="testimonial-role">Spine Rehabilitation</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="testimonial-text">"I had a knee replacement surgery and started my rehab here. The team designed a perfect recovery plan. I'm walking normally again after just 8 weeks. Truly skilled physiotherapists."</p>
+        <div class="testimonial-divider"></div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">S</div>
+          <div>
+            <div class="testimonial-name">Sunita Devi</div>
+            <div class="testimonial-role">Post-Surgical Rehab</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="testimonial-text">"As a marathon runner, a hamstring injury was devastating. OrthoSpine's sports injury program got me back to running in 10 weeks. They really understand athletes and performance recovery."</p>
+        <div class="testimonial-divider"></div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Arjun Mehta</div>
+            <div class="testimonial-role">Sports Injury Recovery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <div class="section-eyebrow" style="color: var(--teal-light);">Start Your Recovery</div>
+      <h2>Don't Let Pain <span class="teal">Define</span> Your Days</h2>
+      <p>Book your consultation today and take the first step toward a pain-free, active life. Our team is ready to help you move better.</p>
+      <a href="tel:+91888249208" class="btn-white-teal">📞 Call +91 888249 208</a>
+      <div class="cta-phone">
+        Or WhatsApp: <a href="https://wa.me/91888249208">+91 888 249 208</a>
+      </div>
+    </div>
+    <div class="cta-hours">
+      <h3>🕐 Clinic Hours</h3>
+      <div class="hours-row">
+        <span class="hours-day">Monday – Friday</span>
+        <span class="hours-time">8:00 AM – 8:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Saturday</span>
+        <span class="hours-time">9:00 AM – 6:00 PM</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Sunday</span>
+        <span class="hours-time off">Closed</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-day">Emergency Calls</span>
+        <span class="hours-time">24/7 Available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-mark">🦴</div>
+        <div class="nav-logo-text" style="color:var(--white)">Ortho<span>Spine</span></div>
+      </a>
+      <p>Gurugram's trusted physiotherapy and spine rehabilitation centre. Evidence-based care, expert therapists, and 363+ verified patient reviews.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Spine Rehabilitation</a></li>
+        <li><a href="#">Sports Injury</a></li>
+        <li><a href="#">Joint Pain</a></li>
+        <li><a href="#">Post-Surgical</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Clinic</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Reviews</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+91888249208">+91 888 249 208</a></li>
+        <li><a href="#">Gurugram, Haryana</a></li>
+        <li><a href="#">Mon–Sat: 8AM–8PM</a></li>
+        <li><a href="https://wa.me/91888249208">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 OrthoSpine Physiotherapy, Gurugram. All rights reserved.</p>
+    <div class="footer-social">
+      <a href="#">📘</a>
+      <a href="#">📸</a>
+      <a href="#">🐦</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/91888249208" class="wa-float" target="_blank" rel="noopener">💬</a>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
